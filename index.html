@@ -2,218 +2,241 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Berg</title>
   <meta name="description" content="Berg — Living with my best friend and our cat.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
   <style>
-    /* ============================================
-       设计变量（浅色）
-       ============================================ */
+    /* 默认跟随系统。手动点亮台灯后按所选模式显示。 */
     :root {
-      --bg:     #fbfbfa;
-      --text:   #1a1a1a;
-      --muted:  #6b6b6b;
-      --faint:  #a3a3a3;
-      --line:   #e8e8e6;
-      --hover:  #f2f2f0;
-      --accent: #1a1a1a;
+      color-scheme: light dark;
+      --paper: light-dark(#faf9f6, #17171b);
+      --ink: light-dark(#191816, #f7f4ee);
+      --secondary: light-dark(#605b56, #c2bdb6);
+      --muted: light-dark(#736b64, #ada79f);
+      --rule: light-dark(#d7d1ca, #3d3b3d);
+      --panel: light-dark(#f2ebe4, #2e2826);
+      --edge: light-dark(#e1d2c3, #57483c);
+      --accent: light-dark(#855330, #f8bd79);
+      --hover: light-dark(#f0ece6, #262528);
+      --shadow: light-dark(#5131141a, #0004);
     }
-
-    /* ============================================
-       设计变量（深色）—— 跟随系统设置
-       ============================================ */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:     #131313;
-        --text:   #ededed;
-        --muted:  #9a9a9a;
-        --faint:  #666;
-        --line:   #262626;
-        --hover:  #1c1c1c;
-        --accent: #ededed;
-      }
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
+    :root[data-mode="dark"] { color-scheme: dark; }
+    :root[data-mode="light"] { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, ul { margin: 0; padding: 0; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-                   "Microsoft YaHei", "Segoe UI", sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
+      background-color: #faf9f6;
+      color: #191816;
+      background-color: var(--paper);
+      color: var(--ink);
+      transition: background-color .35s, color .35s;
     }
-
-    a { color: inherit; text-decoration: none; }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 4px;
+    a { text-decoration: none; color: inherit; }
+    button {
+      border: 0; padding: 0; font: inherit; background: none;
+      color: inherit; cursor: pointer; touch-action: manipulation;
     }
-
-    /* ============================================
-       布局
-       ============================================ */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .icon {
+      display: block; width: var(--size, 1.3em); aspect-ratio: 1;
+      background: currentColor; flex: none;
+      -webkit-mask: var(--src) center / contain no-repeat;
+      mask: var(--src) center / contain no-repeat;
+    }
+    .arrow {
+      --src: url(images/icons/arrow-up-right.svg);
+      justify-self: end; color: var(--secondary); transition: transform .2s;
+    }
     .page {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 96px 20px 64px;
+      width: min(79%, clamp(525px, 59svh, 788px));
+      margin: auto; padding: 4px 0 6px;
+      container-type: inline-size;
     }
 
-    /* ============================================
-       个人介绍
-       ============================================ */
-    .intro { margin-bottom: 64px; }
-
-    .avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      margin-bottom: 24px;
+    /* 书房略宽于下方文字。两个模式共用相同的画幅和点击区域。 */
+    .study {
+      position: relative; width: 124%; margin: 0 -12% 0;
+      aspect-ratio: 1.42; isolation: isolate;
     }
-
-    .intro h1 {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
+    .poster, .poster img {
+      display: block; width: 100%; height: 100%; object-fit: contain;
     }
-
-    .intro p { color: var(--muted); }
-
-    /* ============================================
-       分组列表（作品 / 社交）
-       ============================================ */
-    .section { margin-bottom: 48px; }
-
-    .section h2 {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--faint);
-      margin-bottom: 8px;
+    .poster img { filter: drop-shadow(0 6px 5px var(--shadow)); }
+    .control, .paw {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      color: var(--muted); border-radius: 50%;
     }
+    .control { position: absolute; right: 1%; top: 1.5%; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+    .control:hover, .paw:hover { background: var(--hover); color: var(--ink); }
+    .control .icon { --size: clamp(22px, 3.6cqi, 30px); }
+    #theme .icon { --src: url(images/icons/sun.svg); }
+    [data-mode="dark"] #theme .icon { --src: url(images/icons/moon.svg); }
+    .hotspot { position: absolute; border-radius: 40%; min-height: 44px; min-width: 44px; }
+    .lamp { left: 27%; top: 30%; width: 10%; height: 12%; }
+    .berg { left: 42%; top: 20%; width: 18%; height: 29%; }
+    .cat { left: 51%; top: 65%; width: 32%; height: 25%; }
+    .bubble {
+      position: absolute; z-index: 1; opacity: 0; pointer-events: none;
+      padding: .45em 1em; border-radius: 20px; color: var(--ink);
+      font-size: clamp(13px, 2.3cqi, 16px); background: var(--paper);
+      box-shadow: 0 3px 18px var(--shadow); transition: opacity .2s;
+    }
+    .bubble { left: 59%; top: 48%; }
+    .bubble[data-who="berg"] { top: 14%; left: 36%; }
+    .bubble.show { opacity: 1; }
 
-    .list { list-style: none; }
+    /* 个人介绍与作品 */
+    .intro { display: flex; align-items: center; gap: 3%; }
+    .avatar { width: 17.5%; height: auto; border-radius: 50%; object-fit: cover; }
+    h1 { font-size: clamp(32px, 7.5cqi, 60px); letter-spacing: -.028em; line-height: 1.15; }
+    .intro p { text-wrap: balance; margin-top: .18em; font-size: clamp(14px, 3.25cqi, 26px); line-height: 1.4; color: var(--secondary); }
+    section { margin-top: clamp(24px, 4cqi, 32px); }
+    h2 { font-size: clamp(15px, 2.7cqi, 22px); font-weight: 550; color: var(--secondary); margin-bottom: .55em; }
+    .movie {
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; min-height: max(100px, 19cqi); padding: 2% 3.7%; margin: 0 -1.8%;
+      background: var(--panel); border: 1px solid var(--edge); border-radius: max(18px, 3.25cqi);
+      transition: background-color .3s, border-color .3s;
+    }
+    .movie__text { position: relative; z-index: 1; max-width: 58%; }
+    .movie strong { display: block; font-size: clamp(19px, 4.9cqi, 39px); line-height: 1.2; letter-spacing: -.02em; }
+    .movie small { display: block; margin-top: .25em; color: var(--secondary); font-size: clamp(14px, 2.7cqi, 22px); }
+    .movie .arrow { --size: clamp(24px, 4.6cqi, 36px); }
+    .projector { position: absolute; width: 25%; right: 14%; bottom: -6%; aspect-ratio: 1; }
+    .projector img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 3px var(--shadow)); }
+    .projector canvas { display: block; }
+    .projector .model { position: absolute; pointer-events: none; opacity: 0; width: 105%; height: 105%; inset: -2.5%; }
+    .projector.is-live .model { opacity: 1; }
+    .projector.is-live img { visibility: hidden; }
+    .movie:hover, .movie:focus-visible { border-color: var(--accent); }
+    .movie:hover .arrow, a:focus-visible .arrow, .row:hover .arrow { transform: translate(2px,-2px); }
+    .movie::before {
+      content: ""; position: absolute; inset: 1px; border-radius: inherit; opacity: .85;
+      clip-path: polygon(30% 0, 64% 52%, 64% 68%, 30% 100%);
+      background: radial-gradient(ellipse 28% 90% at 64% 60%, #fffcdf 6%, #ffcd8255 65%, transparent);
+      transition: opacity .3s;
+    }
+    .movie:is(:hover,:focus-visible)::before { opacity: 1; }
+    [data-mode=dark] .movie::before { opacity: .55; }
 
+    /* 在别处 */
+    ul { list-style: none; }
+    .links { border-block: 1px solid var(--rule); }
+    .links li + li { border-top: 1px solid var(--rule); }
     .row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 12px 10px;
-      margin: 0 -10px;
-      border-radius: 8px;
-      transition: background 0.15s;
+      display: grid; align-items: center; grid-template-columns: 1.8em auto 1fr auto;
+      gap: 1em; padding: .43em .5em; min-height: 46px;
+      font-size: clamp(16px, 2.5cqi, 20px); font-weight: 500;
+      transition: background-color .2s;
     }
-
-    .row:hover { background: var(--hover); }
-
-    .row__name { font-weight: 500; white-space: nowrap; }
-
-    .row__desc {
-      color: var(--muted);
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .row:hover { background-color: var(--hover); }
+    .row .icon:first-child { justify-self: center; --size: 1.26em; }
+    .row .brand-red {
+      display: grid; place-items: center; background: var(--ink); color: var(--paper);
+      border-radius: .27em; width: 1.85em; height: 1.3em;
     }
-
-    .row__arrow {
-      color: var(--faint);
-      transition: transform 0.15s, color 0.15s;
+    .row .brand-red .icon { --size: 1.62em; height: 1.3em; mask-size: 100% auto; }
+    .row .arrow { grid-column: 4; --size: 1.15em; }
+    .row small { color: var(--muted); font-weight: 400; font-size: .88em; }
+    footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 3%; padding-top: 0; border-top: 1px solid var(--rule);
+      color: var(--muted); font-size: clamp(13px, 1.9cqi, 15px);
     }
-
-    .row:hover .row__arrow {
-      color: var(--text);
-      transform: translate(2px, -2px);
+    .paw { margin-right: -10px; }
+    .paw .icon { --src: url(images/icons/paw-filled.svg); --size: 21px; }
+    @media (max-width: 740px) {
+      .page { width: min(89%, 100% - 40px, 560px); padding: 32px 0 2px; }
+      .study { width: 110%; margin: 0 -5% 4%; }
+      .control { top: -28px; }
+      .intro { gap: 4%; }
+      .avatar { width: 19%; }
+      .movie { margin: 0; min-height: clamp(90px,24cqi,120px); padding: 3% 4%; }
+      .projector { width: 28%; right: 12%; bottom: 0; }
+      .row { min-height: 50px; padding-inline: .3em; gap: .8em; }
     }
-
-    .list li + li { border-top: 1px solid var(--line); }
-
-    /* ============================================
-       页脚
-       ============================================ */
-    .footer {
-      font-size: 13px;
-      color: var(--faint);
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { transition: none !important; }
     }
-
-    @media (max-width: 480px) {
-      .page { padding-top: 56px; }
-    }
+    [hidden] { display: none !important; }
   </style>
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+    const preferredMode = () => systemTheme.matches ? 'dark' : 'light'
+    const root = document.documentElement
+    root.dataset.mode = preferredMode()
+    try {
+      const saved = localStorage.getItem('berg-theme')
+      if (saved === 'dark' || saved === 'light') root.dataset.mode = saved
+    } catch {}
+  </script>
 </head>
 <body>
-
-<main class="page">
-
-  <header class="intro">
-    <img class="avatar" src="images/avatar.jpg?v=original-36b2a993" alt="Berg 的头像">
-    <h1>Berg</h1>
-    <p>Living with my best friend and our cat.</p>
-  </header>
-
-  <section class="section" aria-labelledby="work-title">
-    <h2 id="work-title">作品</h2>
-    <ul class="list">
-      <li>
-        <a class="row" href="https://movie.guoyibo.top" target="_blank" rel="noopener">
-          <span class="row__name">Movie Gallery</span>
-          <span class="row__desc">我的观影记录</span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section" aria-labelledby="elsewhere-title">
-    <h2 id="elsewhere-title">在别处</h2>
-    <ul class="list">
-      <li>
-        <a class="row" href="https://x.com/PssBerg" target="_blank" rel="noopener">
-          <span class="row__name">X</span>
-          <span class="row__desc">@PssBerg</span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="https://xhslink.com/m/3w6wYE0uSg6" target="_blank" rel="noopener">
-          <span class="row__name">小红书</span>
-          <span class="row__desc"></span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="https://v.douyin.com/sH-AyfMzN7U/" target="_blank" rel="noopener">
-          <span class="row__name">抖音</span>
-          <span class="row__desc"></span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="https://space.bilibili.com/29499066" target="_blank" rel="noopener">
-          <span class="row__name">bilibili</span>
-          <span class="row__desc"></span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <footer class="footer">© 2026 Berg · guoyibo.top</footer>
-
-</main>
-
+  <main class="page">
+    <div class="study">
+      <picture class="poster">
+        <source id="night" media="(prefers-color-scheme: dark)" srcset="images/night.webp">
+        <img src="images/day.webp" fetchpriority="high" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
+      </picture>
+      <button class="control" id="theme" aria-label="切换日夜" hidden><span class="icon"></span></button>
+      <button class="hotspot lamp" aria-label="切换台灯" hidden></button>
+      <button class="hotspot berg" aria-label="和 Berg 打招呼" hidden></button>
+      <button class="hotspot cat" aria-label="摸摸小咪" hidden></button>
+      <span class="bubble" role="status"></span>
+    </div>
+    <header class="intro">
+      <img class="avatar" src="images/berg.webp" width="384" height="384" alt="Berg 的头像">
+      <div>
+        <h1>Berg</h1>
+        <p lang="en">Living with my best friend and our cat.</p>
+      </div>
+    </header>
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">作品</h2>
+      <a class="movie" href="https://movie.guoyibo.top" target="_blank" rel="noopener">
+        <span class="movie__text"><strong>Movie Gallery</strong><small>我的观影记录</small></span>
+        <span class="projector" aria-hidden="true">
+          <img src="images/projector.webp" alt="" width="512" height="512">
+          <span class="model" hidden></span>
+        </span>
+        <span class="icon arrow" aria-hidden="true"></span>
+      </a>
+    </section>
+    <section aria-labelledby="elsewhere-title">
+      <h2 id="elsewhere-title">在别处</h2>
+      <ul class="links">
+        <li><a class="row" href="https://x.com/PssBerg" target="_blank" rel="noopener">
+          <span class="icon" style="--src:url(images/icons/x.svg)" aria-hidden="true"></span>
+          X<small>@PssBerg</small>
+          <span class="icon arrow" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="row" href="https://xhslink.com/m/3w6wYE0uSg6" target="_blank" rel="noopener">
+          <span class="brand-red" aria-hidden="true"><span class="icon" style="--src:url(images/icons/xiaohongshu.svg)"></span></span>
+          小红书
+          <span class="icon arrow" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="row" href="https://v.douyin.com/sH-AyfMzN7U/" target="_blank" rel="noopener">
+          <span class="icon" style="--src:url(images/icons/tiktok.svg)" aria-hidden="true"></span>
+          抖音
+          <span class="icon arrow" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="row" href="https://space.bilibili.com/29499066" target="_blank" rel="noopener">
+          <span class="icon" style="--src:url(images/icons/bilibili.svg)" aria-hidden="true"></span>
+          bilibili
+          <span class="icon arrow" aria-hidden="true"></span>
+        </a></li>
+      </ul>
+    </section>
+    <footer>
+      © 2026 Berg · guoyibo.top
+      <button class="paw" aria-label="找小咪" title="找小咪" hidden><span class="icon"></span></button>
+    </footer>
+  </main>
+  <script src="home.js"></script>
 </body>
 </html>
