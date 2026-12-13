@@ -179,10 +179,24 @@
 <body>
   <main class="page">
     <div class="study">
-      <picture class="poster">
-        <source id="night" media="(prefers-color-scheme: dark)" srcset="images/night.webp">
-        <img src="images/day.webp" fetchpriority="high" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
-      </picture>
+      <div class="poster">
+        <img id="study-image" hidden fetchpriority="high" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
+        <script>
+          // 在浏览器发现图片地址前，先用已恢复的主题选定首屏插画。
+          const studyImage = document.querySelector('#study-image')
+          function setStudyImage(mode) {
+            studyImage.src = mode === 'dark' ? 'images/night.webp' : 'images/day.webp'
+          }
+          setStudyImage(root.dataset.mode)
+          studyImage.hidden = false
+        </script>
+        <noscript>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/night.webp">
+            <img src="images/day.webp" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
+          </picture>
+        </noscript>
+      </div>
       <button class="control" id="theme" aria-label="切换日夜" hidden><span class="icon"></span></button>
       <button class="hotspot lamp" aria-label="切换台灯" hidden></button>
       <button class="hotspot berg" aria-label="和 Berg 打招呼" hidden></button>

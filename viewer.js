@@ -56,7 +56,6 @@ export async function createProjector(host, onLoss) {
 
   const canvas = gl.canvas
   host.replaceChildren(canvas)
-  host.hidden = false
   const limit = (v, max) => Math.max(-max, Math.min(max, v))
   let yaw = 0, tilt = 0, pending = 0
   function draw() {
@@ -72,9 +71,10 @@ export async function createProjector(host, onLoss) {
 
   // 静止时不循环渲染，隐藏后停止占用绘制时间。
   function requestDraw() {
-    if (!pending) pending = requestAnimationFrame(draw)
+    if (!host.hidden && !pending) pending = requestAnimationFrame(draw)
   }
   function resize() {
+    if (host.hidden) return
     const width = host.clientWidth, height = host.clientHeight
     if (!width || !height) return
     const h = .62
@@ -84,12 +84,25 @@ export async function createProjector(host, onLoss) {
     if (pending) cancelAnimationFrame(pending)
     draw()
   }
-  const observer = new ResizeObserver(resize)
-  observer.observe(host)
-  canvas.addEventListener('webglcontextlost', () => {
+
+  // 模型加载期间鼠标可能已移出，只有再次显示时才开始监听和绘制。
+  const observer = new ResizeObserver(() => {
+    if (host.clientWidth !== renderer.width || host.clientHeight !== renderer.height) resize()
+  })
+  function show() {
+    host.hidden = false
+    yaw = tilt = 0
+    resize()
+    observer.observe(host)
+  }
+  function hide() {
     observer.disconnect()
     if (pending) cancelAnimationFrame(pending)
+    pending = 0
     host.hidden = true
+  }
+  canvas.addEventListener('webglcontextlost', () => {
+    hide()
     onLoss()
   }, {once:true})
 
@@ -98,6 +111,5 @@ export async function createProjector(host, onLoss) {
     tilt = Math.max(-.12,Math.min(.31,y))
     requestDraw()
   }
-  resize()
-  return { resize, rotate, requestDraw }
+  return { show, hide, rotate, requestDraw }
 }

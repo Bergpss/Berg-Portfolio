@@ -8,14 +8,16 @@ const projector = document.querySelector('.projector')
 let greetingTimer, movieView
 
 function setMode(mode) {
-  root.dataset.mode = mode
+  if (root.dataset.mode !== mode) {
+    root.dataset.mode = mode
+    setStudyImage(mode)
+  }
   const dark = mode === 'dark'
-  document.querySelector('#night').media = dark ? 'all' : 'not all'
   theme.title = dark ? '切换到白天' : '切换到夜晚'
   theme.setAttribute('aria-label', theme.title)
   lamp.setAttribute('aria-label', '台灯，' + theme.title)
   bubble.classList.remove('show')
-  if (projector.classList.contains('is-live')) movieView?.requestDraw()
+  movieView?.requestDraw()
 }
 function toggleMode() {
   const mode = root.dataset.mode === 'dark' ? 'light' : 'dark'
@@ -53,6 +55,7 @@ document.querySelector('.paw').onclick = () => {
 let loading, hovering = false
 function stopMovie() {
   hovering = false
+  movieView?.hide()
   projector.classList.remove('is-live')
 }
 movie.onpointerenter = async e => {
@@ -67,8 +70,7 @@ movie.onpointerenter = async e => {
       stopMovie()
     })
     if (hovering) {
-      movieView.rotate(0,0)
-      movieView.resize()
+      movieView.show()
       projector.classList.add('is-live')
     }
   } catch {
