@@ -185,15 +185,15 @@
           // 在浏览器发现图片地址前，先用已恢复的主题选定首屏插画。
           const studyImage = document.querySelector('#study-image')
           function setStudyImage(mode) {
-            studyImage.src = mode === 'dark' ? 'images/night.webp' : 'images/day.webp'
+            studyImage.src = mode === 'dark' ? 'images/night.webp?v=2' : 'images/day.webp?v=2'
           }
           setStudyImage(root.dataset.mode)
           studyImage.hidden = false
         </script>
         <noscript>
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/night.webp">
-            <img src="images/day.webp" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
+            <source media="(prefers-color-scheme: dark)" srcset="images/night.webp?v=2">
+            <img src="images/day.webp?v=2" width="1500" height="1057" alt="Berg 靠着书桌，小咪趴在窗边的地毯上">
           </picture>
         </noscript>
       </div>
@@ -215,7 +215,7 @@
       <a class="movie" href="https://movie.guoyibo.top" target="_blank" rel="noopener">
         <span class="movie__text"><strong>Movie Gallery</strong><small>我的观影记录</small></span>
         <span class="projector" aria-hidden="true">
-          <img src="images/projector.webp" alt="" width="512" height="512">
+          <img src="images/projector.webp?v=2" alt="" width="512" height="512">
           <span class="model" hidden></span>
         </span>
         <span class="icon arrow" aria-hidden="true"></span>
@@ -251,6 +251,6 @@
       <button class="paw" aria-label="找小咪" title="找小咪" hidden><span class="icon"></span></button>
     </footer>
   </main>
-  <script src="home.js"></script>
+  <script src="home.js?v=2"></script>
 </body>
 </html>

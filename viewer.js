@@ -1,4 +1,4 @@
-import { Renderer, Program, Camera, Transform, GLTFLoader } from './vendor/ogl.js'
+import { Renderer, Program, Camera, Transform, GLTFLoader } from './vendor/ogl.js?v=2'
 
 // Tripo 输出的是带烘焙颜色的单网格。保持纹理本色，额外的光只用来突出转动时的体积。
 const vertex = `

@@ -64,7 +64,7 @@ movie.onpointerenter = async e => {
   if (loading) return
   loading = true
   try {
-    const { createProjector } = await import('./viewer.js')
+    const { createProjector } = await import('./viewer.js?v=2')
     movieView ??= await createProjector(projector.querySelector('.model'), () => {
       movieView = null
       stopMovie()
