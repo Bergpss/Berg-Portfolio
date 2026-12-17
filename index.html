@@ -90,7 +90,7 @@
     .bubble[data-who="berg"] { top: 14%; left: 36%; }
     .bubble.show { opacity: 1; }
 
-    /* 个人介绍与作品 */
+    /* 个人介绍与观影记录 */
     .intro { display: flex; align-items: center; gap: 3%; }
     .avatar { width: 17.5%; height: auto; border-radius: 50%; object-fit: cover; }
     h1 { font-size: clamp(32px, 7.5cqi, 60px); letter-spacing: -.028em; line-height: 1.15; }
@@ -129,7 +129,7 @@
     .links { border-block: 1px solid var(--rule); }
     .links li + li { border-top: 1px solid var(--rule); }
     .row {
-      display: grid; align-items: center; grid-template-columns: 1.8em auto 1fr auto;
+      display: grid; align-items: center; grid-template-columns: 1.8em 1fr auto;
       gap: 1em; padding: .43em .5em; min-height: 46px;
       font-size: clamp(16px, 2.5cqi, 20px); font-weight: 500;
       transition: background-color .2s;
@@ -141,8 +141,7 @@
       border-radius: .27em; width: 1.85em; height: 1.3em;
     }
     .row .brand-red .icon { --size: 1.62em; height: 1.3em; mask-size: 100% auto; }
-    .row .arrow { grid-column: 4; --size: 1.15em; }
-    .row small { color: var(--muted); font-weight: 400; font-size: .88em; }
+    .row .arrow { --size: 1.15em; }
     footer {
       display: flex; align-items: center; justify-content: space-between;
       margin-top: 3%; padding-top: 0; border-top: 1px solid var(--rule);
@@ -210,8 +209,8 @@
         <p lang="en">Living with my best friend and our cat.</p>
       </div>
     </header>
-    <section aria-labelledby="work-title">
-      <h2 id="work-title">作品</h2>
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">了解我</h2>
       <a class="movie" href="https://movie.guoyibo.top" target="_blank" rel="noopener">
         <span class="movie__text"><strong>Movie Gallery</strong><small>我的观影记录</small></span>
         <span class="projector" aria-hidden="true">
@@ -226,7 +225,7 @@
       <ul class="links">
         <li><a class="row" href="https://x.com/PssBerg" target="_blank" rel="noopener">
           <span class="icon" style="--src:url(images/icons/x.svg)" aria-hidden="true"></span>
-          X<small>@PssBerg</small>
+          X
           <span class="icon arrow" aria-hidden="true"></span>
         </a></li>
         <li><a class="row" href="https://xhslink.com/m/3w6wYE0uSg6" target="_blank" rel="noopener">
